@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Pass - YTC Bus Transport</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #fdfdfd; }
+    .bus-pass-card {
+      max-width: 500px;
+      margin: auto;
+      background: #fff8e1;
+      border-radius: 20px;
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+      padding: 30px;
+      display: none; /* initially hidden */
+    }
+    .bus-pass-card img {
+      border-radius: 50%;
+      border: 4px solid #fcca46;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+    }
+    .highlight { color: #2a9d8f; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-sm navbar-light" style="background-color: rgb(250, 250, 163)">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="internship.html"><img src="img/Clg bus logo.jpg" alt="logo" height="60" width="60"></a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="internship.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold" href="BusPass.html">Bus Pass</a></li>
+          <li class="nav-item"><a class="nav-link" href="Routes.html">Routes</a></li>
+          <li class="nav-item"><a class="nav-link" href="Safety.html">Safety</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Input Form -->
+  <section class="container my-5">
+    <h1 class="text-center text-primary mb-4">🎫 Generate Your Bus Pass</h1>
+    <form id="busPassForm" class="shadow p-4 bg-light rounded">
+      <div class="mb-3">
+        <label class="form-label">Student Name</label>
+        <input type="text" id="studentName" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Student ID</label>
+        <input type="text" id="studentID" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Route</label>
+        <input type="text" id="route" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Bus Number</label>
+        <input type="text" id="busNo" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Stop</label>
+        <input type="text" id="stop" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Valid Till</label>
+        <input type="date" id="validity" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-success w-100">Generate Pass</button>
+    </form>
+  </section>
+
+  <!-- Dynamic Bus Pass Card -->
+  <section class="container my-5">
+    <div class="bus-pass-card text-center" id="busPassCard">
+      <img src="img/Profile icon.jpg" alt="Student Photo">
+      <h3 id="displayName"></h3>
+      <p><span class="highlight">ID:</span> <span id="displayID"></span></p>
+      <p><span class="highlight">Route:</span> <span id="displayRoute"></span></p>
+      <p><span class="highlight">Bus No:</span> <span id="displayBusNo"></span></p>
+      <p><span class="highlight">Stop:</span> <span id="displayStop"></span></p>
+      <p class="text-success fw-bold">Valid Till: <span id="displayValidity"></span></p>
+      <button onclick="window.print()" class="btn btn-warning mt-3">🖨 Print Pass</button>
+    </div>
+  </section>
+
+  <!-- ✅ Back Button -->
+  <div class="text-center my-4">
+    <a href="internship.html" class="btn btn-secondary">⬅ Back to Main Page</a>
+  </div>
+
+  <footer class="text-center py-3 bg-light">
+    <p>&copy;  All Rights Reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.getElementById("busPassForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Get values from form
+      document.getElementById("displayName").innerText = document.getElementById("studentName").value;
+      document.getElementById("displayID").innerText = document.getElementById("studentID").value;
+      document.getElementById("displayRoute").innerText = document.getElementById("route").value;
+      document.getElementById("displayBusNo").innerText = document.getElementById("busNo").value;
+      document.getElementById("displayStop").innerText = document.getElementById("stop").value;
+      document.getElementById("displayValidity").innerText = document.getElementById("validity").value;
+
+      // Show pass
+      document.getElementById("busPassCard").style.display = "block";
+      // Scroll to pass
+      document.getElementById("busPassCard").scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
